@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dancing Camel</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 28px system-ui,sans-serif;cursor:pointer;z-index:2;text-align:center;padding:24px}
+  #start span{border:3px solid #fff;border-radius:999px;padding:16px 32px}
+  #start.hide{display:none}
+  #mute{position:fixed;right:12px;bottom:12px;z-index:3;font-size:26px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:50%;width:48px;height:48px;display:none}
+  #credit{position:fixed;left:8px;bottom:6px;z-index:3;font:11px system-ui,sans-serif;color:#bbb}
+  #credit a{color:#bbb}
+</style>
+</head>
+<body>
+<video id="v" src="video.mp4" loop muted playsinline autoplay preload="auto"></video>
+<audio id="a" src="music.mp3" loop preload="auto"></audio>
+<div id="start"><span>▶ Tap to play</span></div>
+<button id="mute" aria-label="mute">🔊</button>
+<div id="credit">Music: "Bhangra rhythm 3" by sankalp (<a href="https://freesound.org/people/sankalp/sounds/182538/">Freesound</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+<script>
+const v=document.getElementById('v'),a=document.getElementById('a'),s=document.getElementById('start'),m=document.getElementById('mute');
+s.addEventListener('click',()=>{
+  v.muted=true; v.currentTime=0; v.play();
+  a.currentTime=0; a.play().catch(()=>{});
+  s.classList.add('hide'); m.style.display='block';
+});
+m.addEventListener('click',()=>{a.muted=!a.muted;m.textContent=a.muted?'🔇':'🔊'});
+</script>
+</body>
+</html>
